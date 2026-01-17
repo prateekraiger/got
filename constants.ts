@@ -1,0 +1,203 @@
+import { House, Character } from './types';
+
+// Asset paths assume images are in public/images/houses/ and public/images/characters/
+const getHouseImage = (name: string) => `/images/houses/${name}.png`;
+const getCharImage = (name: string) => `/images/characters/${name}.png`;
+
+export const HOUSES: House[] = [
+  {
+    id: 'stark',
+    name: 'House Stark',
+    words: 'Winter is Coming',
+    region: 'The North',
+    description: 'Ancient, honorable, and hard. The Starks have ruled the North for thousands of years. Their temperaments are as cold and unforgiving as the lands they inhabit.',
+    colors: {
+      primary: '#f5f5f5',
+      secondary: '#2d3436',
+      accent: '#74b9ff', // Ice blue
+    },
+    image: getHouseImage('stark'),
+    sigil: '🐺',
+  },
+  {
+    id: 'lannister',
+    name: 'House Lannister',
+    words: 'Hear Me Roar',
+    region: 'The Westerlands',
+    description: 'Fair-haired, tall, and handsome, the Lannisters are the wealthiest family in the Seven Kingdoms. They pay their debts, but their ambition knows no bounds.',
+    colors: {
+      primary: '#d4af37', // Gold
+      secondary: '#631e1e', // Crimson
+      accent: '#ffeaa7',
+    },
+    image: getHouseImage('lannister'),
+    sigil: '🦁',
+  },
+  {
+    id: 'targaryen',
+    name: 'House Targaryen',
+    words: 'Fire and Blood',
+    region: 'Crownlands',
+    description: 'The blood of old Valyria runs in their veins. Riders of dragons, they conquered Westeros with fire and steel. They are closer to gods than to men.',
+    colors: {
+      primary: '#e74c3c',
+      secondary: '#000000',
+      accent: '#c0392b', // Red
+    },
+    image: getHouseImage('targaryen'),
+    sigil: '🐉',
+  },
+  {
+    id: 'baratheon',
+    name: 'House Baratheon',
+    words: 'Ours is the Fury',
+    region: 'The Stormlands',
+    description: 'Born of the storm, the Baratheons are known for their mercurial tempers and immense strength. Their fortress, Storm\'s End, has withstood the wrath of gods.',
+    colors: {
+      primary: '#f1c40f',
+      secondary: '#2c3e50',
+      accent: '#f39c12',
+    },
+    image: getHouseImage('baratheon'),
+    sigil: '🦌',
+  },
+  {
+    id: 'greyjoy',
+    name: 'House Greyjoy',
+    words: 'We Do Not Sow',
+    region: 'Iron Islands',
+    description: 'Hard men from hard islands. The Greyjoys are reavers and pirates who worship the Drowned God. They take what is theirs with iron and blood.',
+    colors: {
+      primary: '#95a5a6',
+      secondary: '#000000',
+      accent: '#f1c40f',
+    },
+    image: getHouseImage('greyjoy'),
+    sigil: '🐙',
+  },
+  {
+    id: 'tyrell',
+    name: 'House Tyrell',
+    words: 'Growing Strong',
+    region: 'The Reach',
+    description: 'Rulers of the fertile Reach, the Tyrells are known for their chivalry and wealth. But beneath their floral beauty lies sharp thorns of ambition.',
+    colors: {
+      primary: '#2ecc71',
+      secondary: '#27ae60',
+      accent: '#f1c40f',
+    },
+    image: getHouseImage('tyrell'),
+    sigil: '🌹',
+  },
+  {
+    id: 'martell',
+    name: 'House Martell',
+    words: 'Unbowed, Unbent, Unbroken',
+    region: 'Dorne',
+    description: 'Isolated in the deep south, the Martells are fiercely independent. They share the blood of the Rhoynar and follow their own laws and passions.',
+    colors: {
+      primary: '#e67e22',
+      secondary: '#c0392b',
+      accent: '#f1c40f',
+    },
+    image: getHouseImage('martell'),
+    sigil: '☀️',
+  },
+  {
+    id: 'arryn',
+    name: 'House Arryn',
+    words: 'As High as Honor',
+    region: 'The Vale',
+    description: 'High in the Mountains of the Moon, the Arryns look down upon the world from the Eyrie. Impregnable and ancient, they value honor above all else.',
+    colors: {
+      primary: '#3498db',
+      secondary: '#ecf0f1',
+      accent: '#2980b9',
+    },
+    image: getHouseImage('arryn'),
+    sigil: '🦅',
+  },
+];
+
+export const CHARACTERS: Character[] = [
+  {
+    id: 'jon-snow',
+    name: 'Jon Snow',
+    houseId: 'stark',
+    title: 'King in the North',
+    quote: "I don't want it.",
+    bio: "Raised as the bastard son of Ned Stark, Jon rose to become Lord Commander of the Night's Watch and later King in the North. His true lineage represents the union of Ice and Fire.",
+    image: getCharImage('jon_snow'),
+    tags: ['Hero', 'Stark', 'Targaryen', 'Night Watch'],
+  },
+  {
+    id: 'daenerys',
+    name: 'Daenerys Targaryen',
+    houseId: 'targaryen',
+    title: 'Mother of Dragons',
+    quote: "I will take what is mine with fire and blood.",
+    bio: "The last known Valyrian dragonlord. Daenerys rose from nothing to conquer Slaver's Bay and return to Westeros with three dragons and a massive army.",
+    image: getCharImage('daenerys'),
+    tags: ['Queen', 'Dragonlord', 'Targaryen'],
+  },
+  {
+    id: 'tyrion',
+    name: 'Tyrion Lannister',
+    houseId: 'lannister',
+    title: 'Hand of the Queen',
+    quote: "That's what I do: I drink and I know things.",
+    bio: "A dwarf born into a world of prejudice, Tyrion uses his wit and intellect to overcome his stature. He is one of the sharpest political minds in Westeros.",
+    image: getCharImage('tyrion'),
+    tags: ['Strategist', 'Lannister', 'Hand'],
+  },
+  {
+    id: 'arya',
+    name: 'Arya Stark',
+    houseId: 'stark',
+    title: 'No One',
+    quote: "Not today.",
+    bio: "A trained assassin of the Faceless Men, Arya rejected the life of a lady to become a deadly warrior, seeking vengeance for her family.",
+    image: getCharImage('arya'),
+    tags: ['Assassin', 'Stark', 'Warrior'],
+  },
+  {
+    id: 'cersei',
+    name: 'Cersei Lannister',
+    houseId: 'lannister',
+    title: 'Queen of the Seven Kingdoms',
+    quote: "When you play the game of thrones, you win or you die.",
+    bio: "Ruthless, ambitious, and fiercely protective of her children. Cersei will burn cities to the ground to keep her power.",
+    image: getCharImage('cersei'),
+    tags: ['Queen', 'Lannister', 'Villain'],
+  },
+  {
+    id: 'jaime',
+    name: 'Jaime Lannister',
+    houseId: 'lannister',
+    title: 'Kingslayer',
+    quote: "The things I do for love.",
+    bio: "One of the greatest swordsmen in history, until he lost his hand. Jaime's journey is one of redemption and complex loyalty.",
+    image: getCharImage('jaime'),
+    tags: ['Knight', 'Lannister', 'Redemption'],
+  },
+  {
+    id: 'sansa',
+    name: 'Sansa Stark',
+    houseId: 'stark',
+    title: 'Lady of Winterfell',
+    quote: "I'm a slow learner, it's true. But I learn.",
+    bio: "Starting as a naive girl dreaming of knights, Sansa endured horrors to become a cold, calculating, and effective ruler of the North.",
+    image: getCharImage('sansa'),
+    tags: ['Queen', 'Stark', 'Politician'],
+  },
+  {
+    id: 'night-king',
+    name: 'The Night King',
+    houseId: 'none',
+    title: 'Leader of White Walkers',
+    quote: "...",
+    bio: "An ancient being created by the Children of the Forest. He brings the Long Night and seeks to erase all memory of the world.",
+    image: getCharImage('night_king'),
+    tags: ['Villain', 'Ice', 'Death'],
+  },
+];

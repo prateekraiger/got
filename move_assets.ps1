@@ -1,0 +1,27 @@
+$Brain = "C:\Users\Prateek Raiger\.gemini\antigravity\brain\8bbcfd50-698a-4438-b1db-9430a97e3cbd"
+$Public = ".\public\images"
+New-Item -ItemType Directory -Force -Path "$Public\houses"
+New-Item -ItemType Directory -Force -Path "$Public\characters"
+New-Item -ItemType Directory -Force -Path "$Public\map"
+
+Copy-Item "$Brain\house_stark_bg_*.png" "$Public\houses\stark.png"
+Copy-Item "$Brain\house_lannister_bg_*.png" "$Public\houses\lannister.png"
+Copy-Item "$Brain\house_targaryen_bg_*.png" "$Public\houses\targaryen.png"
+Copy-Item "$Brain\house_baratheon_bg_*.png" "$Public\houses\baratheon.png"
+Copy-Item "$Brain\house_greyjoy_bg_*.png" "$Public\houses\greyjoy.png"
+Copy-Item "$Brain\house_tyrell_bg_*.png" "$Public\houses\tyrell.png"
+Copy-Item "$Brain\house_martell_bg_*.png" "$Public\houses\martell.png"
+Copy-Item "$Brain\house_arryn_bg_*.png" "$Public\houses\arryn.png"
+
+Copy-Item "$Brain\char_jon_snow_*.png" "$Public\characters\jon_snow.png"
+Copy-Item "$Brain\char_daenerys_*.png" "$Public\characters\daenerys.png"
+Copy-Item "$Brain\char_tyrion_*.png" "$Public\characters\tyrion.png"
+Copy-Item "$Brain\char_arya_*.png" "$Public\characters\arya.png"
+Copy-Item "$Brain\char_cersei_*.png" "$Public\characters\cersei.png"
+Copy-Item "$Brain\char_jaime_*.png" "$Public\characters\jaime.png"
+Copy-Item "$Brain\char_sansa_*.png" "$Public\characters\sansa.png"
+Copy-Item "$Brain\char_night_king_*.png" "$Public\characters\night_king.png"
+
+Copy-Item "$Brain\westeros_map_*.png" "$Public\map\westeros.png"
+
+Write-Host "All assets moved successfully."

@@ -1,0 +1,5 @@
+{
+  "name": "Westeros Chronicles",
+  "description": "A cinematic, immersive journey through the houses and history of Westeros. Features smooth scrolling, WebGL atmospheric effects, and scroll-triggered animations.",
+  "requestFramePermissions": []
+}
