@@ -91,15 +91,39 @@ const Content: React.FC = () => {
         <MapSection />
       </div>
 
-      <footer className="relative z-20 flex h-[50vh] flex-col items-center justify-center bg-black text-center border-t border-white/10">
-        <motion.h2
-          animate={{ color: accentColor }}
-          transition={{ duration: 1 }}
-          className="font-serif text-4xl opacity-50"
+      <footer className="relative z-20 flex min-h-[50vh] flex-col items-center justify-center bg-[#030303] text-center border-t border-got-gold/10 overflow-hidden">
+        {/* Footer Background Ambience */}
+        <div className="absolute inset-0 bg-[url('/noise.png')] opacity-5 pointer-events-none mix-blend-overlay"></div>
+        <div className="absolute inset-0 bg-gradient-radial from-got-gold/5 to-transparent opacity-20"></div>
+
+        <motion.div
+           initial={{ opacity: 0, scale: 0.9 }}
+           whileInView={{ opacity: 1, scale: 1 }}
+           transition={{ duration: 1 }}
+           className="relative z-10 flex flex-col items-center gap-6"
         >
-          Valar Morghulis
-        </motion.h2>
-        <p className="mt-4 font-sans text-xs text-white/30 uppercase tracking-widest">All men must die</p>
+          <div className="h-16 w-[1px] bg-gradient-to-b from-transparent via-got-gold to-transparent opacity-50 mb-4"></div>
+
+          <h2 className="font-serif text-5xl md:text-7xl text-white tracking-tighter">
+            VALAR <span className="text-got-gold italic">MORGHULIS</span>
+          </h2>
+
+          <p className="font-serif text-xl md:text-2xl text-got-silver opacity-60">
+            Valar Dohaeris
+          </p>
+
+          <div className="mt-12 flex items-center gap-8 opacity-40 hover:opacity-100 transition-opacity duration-500">
+             {['Stark', 'Lannister', 'Targaryen'].map(name => (
+               <span key={name} className="text-xs font-sans uppercase tracking-[0.2em] cursor-pointer hover:text-got-gold transition-colors">
+                 {name}
+               </span>
+             ))}
+          </div>
+
+          <p className="mt-20 font-sans text-[10px] text-white/20 uppercase tracking-widest">
+            © 2026 Westeros Chronicles. The North Remembers.
+          </p>
+        </motion.div>
       </footer>
     </main>
   );

@@ -1,79 +1,95 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { CHARACTERS } from '../../constants';
-import { useTheme } from '../../context/ThemeContext';
+import { TextReveal } from '../ui/TextReveal';
 
 export const CharacterSection: React.FC = () => {
-  const { accentColor } = useTheme();
-
   return (
-    <section className="relative min-h-screen py-24 px-8 overflow-hidden bg-black">
+    <section className="relative min-h-screen py-32 px-6 overflow-hidden bg-[#0a0a0a]">
       {/* Background Ambience */}
-      <div className="absolute inset-0 bg-[url('/noise.png')] opacity-20 pointer-events-none"></div>
-      <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-black to-transparent z-10"></div>
+      <div className="absolute inset-0 bg-[url('/noise.png')] opacity-10 pointer-events-none mix-blend-overlay"></div>
+      <div className="absolute top-0 left-0 w-full h-40 bg-gradient-to-b from-[#080808] to-transparent z-10"></div>
+      <div className="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-[#080808] to-transparent z-10"></div>
 
       <motion.div
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 1 }}
-        className="relative z-20 mb-16 text-center"
+        className="relative z-20 mb-20 text-center"
       >
-        <h2 className="text-5xl md:text-7xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-500 mb-4">
-          Key Figures
+        <motion.div
+          initial={{ width: 0 }}
+          whileInView={{ width: '100px' }}
+          transition={{ duration: 0.8 }}
+          className="h-[1px] bg-got-gold mx-auto mb-6"
+        />
+        <h2 className="text-5xl md:text-8xl font-serif font-bold text-white mb-2 tracking-tighter">
+          <TextReveal className="text-metallic-silver">KEY</TextReveal> <TextReveal className="text-metallic-gold" delay={0.2}>FIGURES</TextReveal>
         </h2>
-        <div className="w-24 h-1 mx-auto bg-gradient-to-r from-transparent via-got-gold to-transparent"></div>
-        <p className="mt-4 text-got-silver font-sans text-lg tracking-widest uppercase">
+        <p className="mt-4 text-gray-400 font-sans text-xs md:text-sm tracking-[0.4em] uppercase">
           Players of the Great Game
         </p>
       </motion.div>
 
-      <div className="relative z-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+      <div className="relative z-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-[90rem] mx-auto">
         {CHARACTERS.map((char, index) => (
           <motion.div
             key={char.id}
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            className="group relative h-[400px] rounded-xl overflow-hidden cursor-pointer"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: index * 0.1 }}
+            viewport={{ once: true }}
+            className="group relative aspect-[3/5] rounded-sm overflow-hidden bg-gray-900 border border-white/5 hover:border-got-gold/40 transition-colors duration-500"
           >
             {/* Image Background */}
             <div className="absolute inset-0 w-full h-full">
                <img
                  src={char.image}
                  alt={char.name}
-                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0"
+                 className="w-full h-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110 grayscale group-hover:grayscale-0"
                />
-               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-500"></div>
+               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-90 group-hover:opacity-70 transition-opacity duration-500"></div>
+               <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-500"></div>
             </div>
 
-            {/* Content */}
-            <div className="absolute inset-0 flex flex-col justify-end p-6">
-              <motion.div
-                className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500"
-              >
-                <div className="border-l-2 border-got-gold pl-4 mb-2">
-                  <h3 className="text-2xl font-serif text-white font-bold">{char.name}</h3>
-                  <p className="text-sm text-got-gold uppercase tracking-widest">{char.title}</p>
+            {/* Hover Content Reveal */}
+            <div className="absolute inset-0 flex flex-col justify-end p-6 z-10">
+              <div className="transform transition-transform duration-500 group-hover:-translate-y-4">
+                <div className="overflow-hidden">
+                  <h3 className="text-2xl md:text-3xl font-serif text-white leading-none mb-1 transform translate-y-0 group-hover:-translate-y-2 transition-transform duration-500">
+                    {char.name.split(' ')[0]}
+                    <span className="block text-got-gold">{char.name.split(' ').slice(1).join(' ')}</span>
+                  </h3>
                 </div>
 
-                <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
-                  <p className="text-sm text-gray-300 italic mb-4 font-serif">"{char.quote}"</p>
-                  <div className="flex flex-wrap gap-2">
-                    {char.tags.map(tag => (
-                      <span key={tag} className="text-[10px] uppercase font-bold tracking-wider px-2 py-1 border border-white/20 rounded-full text-white/70">
-                        {tag}
-                      </span>
-                    ))}
+                <div className="h-[1px] w-12 bg-got-gold mb-3 opacity-60 group-hover:w-full transition-all duration-700"></div>
+
+                <p className="text-xs text-gray-300 uppercase tracking-widest mb-4 opacity-80">
+                  {char.title}
+                </p>
+
+                <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-[grid-template-rows] duration-500 ease-out">
+                  <div className="overflow-hidden">
+                    <p className="text-sm text-gray-400 italic font-serif leading-relaxed mb-4 border-l border-got-gold/50 pl-3">
+                      "{char.quote}"
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                       {char.tags.map(tag => (
+                         <span key={tag} className="text-[10px] uppercase tracking-wider text-gray-500 bg-white/5 px-2 py-1 rounded-sm">
+                           {tag}
+                         </span>
+                       ))}
+                    </div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </div>
 
-            {/* Hover Border Glow */}
-            <div
-              className="absolute inset-0 border border-white/10 group-hover:border-got-gold/50 transition-colors duration-500 rounded-xl"
-              style={{ boxShadow: 'inset 0 0 20px rgba(0,0,0,0.5)' }}
-            ></div>
+            {/* Corner Decor */}
+            <div className="absolute top-0 right-0 p-3 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+              <span className="text-got-gold text-lg">✦</span>
+            </div>
+
           </motion.div>
         ))}
       </div>

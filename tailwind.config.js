@@ -13,20 +13,40 @@ export default {
       },
       colors: {
         got: {
-          black: '#050505',
-          gold: '#d4af37',
+          black: '#030303', // Deeper black
+          charcoal: '#0a0a0a',
+          gold: '#C9A227', // Richer gold
+          'gold-light': '#F4D03F',
+          'gold-dark': '#8E7212',
           silver: '#bdc3c7',
-          crimson: '#800000',
-          ice: '#74b9ff',
-          stark: '#f5f5f5',
-          lannister: '#d4af37',
-          targaryen: '#e74c3c',
+          steel: '#4a5568',
+          crimson: '#660000', // Blood red
+          ice: '#A5D8FF',
+          stark: '#F5F5F5',
+          lannister: '#C9A227',
+          targaryen: '#800000',
         }
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'hero-gradient': 'linear-gradient(to bottom, transparent 0%, #050505 100%)',
+        'hero-gradient': 'linear-gradient(to bottom, transparent 0%, #030303 100%)',
+        'metallic-gold': 'linear-gradient(to bottom, #d4af37, #C9A227, #8E7212)',
+        'vignette': 'radial-gradient(circle, transparent 50%, rgba(0,0,0,0.8) 100%)',
       },
+      animation: {
+        'shimmer': 'shimmer 3s linear infinite',
+        'fog-flow': 'fog-flow 20s linear infinite alternate',
+      },
+      keyframes: {
+        shimmer: {
+          '0%': { backgroundPosition: '-200% center' },
+          '100%': { backgroundPosition: '200% center' },
+        },
+        'fog-flow': {
+          '0%': { transform: 'translateX(-5%)' },
+          '100%': { transform: 'translateX(5%)' },
+        }
+      }
     },
   },
   plugins: [],
